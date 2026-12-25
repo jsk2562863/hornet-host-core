@@ -1,0 +1,11 @@
+{
+  "projects_dir": "%USERPROFILE%/Documents/Hornet Projects",
+  "inbox_dir": "%LOCALAPPDATA%/Hornet/Host/inbox",
+  "materials_dir": "%LOCALAPPDATA%/Hornet/Host/out",
+  "log_dir": "%LOCALAPPDATA%/Hornet/Host/logs",
+  "port": 8320,
+  "allowed_origins": [
+    "http://127.0.0.1:3000",
+    "http://localhost:3000"
+  ]
+}

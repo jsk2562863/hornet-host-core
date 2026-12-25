@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.build-venv/
+build/
+dist/
+artifacts/
+.pytest_cache/
+.coverage
+coverage.xml
+*.log
+*.tmp
+.hornet-host.lock
+.DS_Store
+Thumbs.db
