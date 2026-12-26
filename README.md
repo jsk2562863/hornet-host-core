@@ -72,6 +72,9 @@ The generated token is printed to standard error only and is not written to
 the Host log. For application-managed launches, pass the token with the
 `HORNET_HOST_TOKEN` environment variable.
 
+The placeholder tokens in the examples above are exclusively for isolated local
+development and must never be used in production or reused as real credentials.
+
 Useful checks:
 
 ```powershell
