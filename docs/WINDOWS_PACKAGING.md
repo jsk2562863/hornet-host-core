@@ -7,8 +7,8 @@ Host Core executable and an embedded Python 3.11 runtime. The target computer
 does not need a separate Python installation.
 
 The executable is a console build so that startup errors and an
-auto-generated per-launch token are visible when it is run manually. The future
-Hornet launcher can start it hidden and supply the token through
+auto-generated per-launch token are visible when it is run manually. Hornet's
+packaged Windows launcher can start it hidden and supply the token through
 `HORNET_HOST_TOKEN`.
 
 ## Build prerequisites
@@ -67,9 +67,9 @@ command line. If neither the environment variable nor `--token` is supplied,
 the executable generates a token for that process and prints it to standard
 error; it is not written to the persistent log.
 
-The process stays in the foreground until stopped. In the intended product
-lifecycle, Hornet's desktop launcher will manage it as a child process and
-terminate it on exit.
+The process stays in the foreground until stopped. In Hornet's packaged Windows
+app, the desktop launcher starts it as a child process and terminates it on
+exit.
 
 ## Configuration and origins
 

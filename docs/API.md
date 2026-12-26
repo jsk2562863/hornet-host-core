@@ -266,8 +266,8 @@ Errors are JSON objects with an `error` field. Stable status usage:
   response shapes are preserved where practical.
 - Legacy `.dhf` files are read and written as raw bytes; no project
   serialization or schema change is made here.
-- Authentication and origin validation are new mandatory checks. Existing
-  Hornet clients will need the token header and an origin configuration (or a
-  same-origin local bridge) during integration.
+- Authentication and origin validation are new mandatory checks. The main Hornet
+  repository's packaged Windows bridge and Vite development proxy supply the
+  token header and use allowed origins; browser clients must do the same.
 - The old Host's automatic startup migration is intentionally not preserved.
   Legacy subfolders are left untouched and remain visible to `GET /projects`.

@@ -3,13 +3,15 @@
 ## Current relationship
 
 The Host Core is a separate, versioned companion component. The main Hornet
-repository remains the home of the editor, Electron shell, and SoundFont
-assets. This repository contains only the local project-file service and its
-packaging infrastructure.
+repository (`PUBLIC_HORNET_REPOSITORY_URL`, placeholder pending publication)
+remains the home of the editor, Electron shell, and SoundFont assets. This
+repository (`PUBLIC_HORNET_HOST_CORE_REPOSITORY_URL`, placeholder pending
+publication) contains only the local project-file service and its packaging
+infrastructure.
 
-This phase did not modify the Main Hornet repository. The original local Host
-installation also remains untouched and is not a runtime dependency of the
-Core.
+The original local Host installation remains untouched and is not a runtime
+dependency of the Core. The main Hornet repository's Windows Electron build
+stages this Core and manages its lifecycle.
 
 ## Why it is separate
 
@@ -21,20 +23,24 @@ Core.
 - Future optional tool packs can be released separately from core project
   operations.
 
-## Intended integration contract
+## Integration contract
 
-The following is the planned integration surface; the corresponding changes in
-the main Hornet repository are a later task.
+The main Hornet repository implements this contract for packaged Windows builds
+and for Vite development:
 
-1. Hornet's desktop launcher starts the Host Core as a child process with a
-   random loopback port, a per-launch token, and configured directories.
+1. Hornet's Windows desktop launcher starts the packaged Host Core as a child
+   process with a random loopback port, a per-launch token, and configured
+   directories.
 2. Hornet checks the Host's `/health` response and verifies `api_version`
    compatibility before enabling project operations.
-3. Hornet supplies the token to the UI or a small same-origin local bridge. The
-   token must not be committed, persisted in project data, or logged.
-4. Hornet's UI sends the existing Host routes, with authentication added. The
-   current renderer does not yet send a token, so it is not expected to talk to
-   this Core without the later integration change.
+3. Electron main keeps the token and its same-origin bridge adds it to Host
+   requests; the Vite development proxy injects it server-side. The token must
+   not be committed, persisted in project data, logged, or exposed to the
+   renderer.
+4. Hornet's renderer sends the existing Host routes. The packaged bridge and
+   development proxy strip the browser `Origin`; packaged use does not need a
+   browser origin in the Host allow-list, while Vite development requires the
+   frontend origin to be allowed explicitly.
 5. On application exit, Hornet stops the Host child process. The Host's
    project-directory lock prevents an accidental second Core process from
    writing to the same projects.
@@ -57,8 +63,13 @@ or deletion.
 
 ## Licensing boundary
 
-See [../LICENSING.md](../LICENSING.md). The current Host source has no explicit
-license file or header. The project owner must confirm the companion component's
-license before public distribution. The Python standard library used by this
-Core has its own Python license; no third-party runtime Python packages are
-required.
+The project owner has selected the MIT License for the Host Core; see
+[../LICENSE](../LICENSE) and [../LICENSING.md](../LICENSING.md). The original
+local Host's project/file code was adapted into this repository, and the
+original Host had no recorded license or author metadata. The minimum
+remaining rights question is confirmation that the project owner holds or
+controls the rights needed to license that adapted code under MIT. This does
+not identify an individual author or dedicate the code to the public domain.
+The Python standard library used by this Core has its own Python license; no
+third-party runtime Python packages are required. The optional tools listed
+above remain outside this repository's licensing scope.

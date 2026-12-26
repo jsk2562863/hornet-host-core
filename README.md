@@ -7,15 +7,24 @@ Standalone local project-file service for Hornet.
 - **Status:** initial Core extraction (pre-release)
 - **First packaging target:** Windows x64
 
-This component is designed to serve Hornet's editor over an authenticated
-loopback HTTP API. It contains the project-file operations needed by Hornet,
-but no Demucs, MuScriptor, PianoTrans, MuseScore, or other optional AI/tool
-integrations. The renderer-side integration is a later task.
+This component serves Hornet's editor over an authenticated loopback HTTP API.
+It contains the project-file operations needed by Hornet, but no Demucs,
+MuScriptor, PianoTrans, MuseScore, or other optional AI/tool integrations. The
+main Hornet repository's Windows Electron app starts this Core, validates its
+health, and manages its lifecycle; the browser/Vite development path starts the
+Core separately. See [docs/RELATIONSHIP.md](docs/RELATIONSHIP.md).
 
 This is a separate companion repository. The original local Host installation
-and the main Hornet repository are not modified by this extraction. Integration
-into Hornet's Electron launcher and renderer is a later step; see
-[docs/RELATIONSHIP.md](docs/RELATIONSHIP.md).
+remains untouched and is not a runtime dependency of this Core.
+
+## Public repository arrangement
+
+The Host Core is intended to be published as a standalone public companion
+repository, separate from the main Hornet repository. Its final public URL is
+not yet assigned; use `PUBLIC_HORNET_HOST_CORE_REPOSITORY_URL` as the placeholder
+here and in Hornet's documentation until publication. For cross-links to the
+main Hornet repository, use `PUBLIC_HORNET_REPOSITORY_URL` as the corresponding
+placeholder.
 
 The Core's project/file implementation was adapted from the existing local
 Host, with optional tool routes excluded. It does not import or depend on that
@@ -133,12 +142,13 @@ explicitly configured and still need the per-launch token.
 - [docs/API.md](docs/API.md) — endpoints, request formats, response formats,
   authentication, origins, capabilities, and removed optional routes.
 - [docs/RELATIONSHIP.md](docs/RELATIONSHIP.md) — relationship to the main
-  Hornet repository and the intended launch contract.
+  Hornet repository and the integration contract.
 - [docs/MIGRATION.md](docs/MIGRATION.md) — why startup migration was removed
   and how legacy material folders are handled.
 - [docs/WINDOWS_PACKAGING.md](docs/WINDOWS_PACKAGING.md) — build and artifact
   instructions.
-- [LICENSING.md](LICENSING.md) — current licensing status and dependencies.
+- [LICENSING.md](LICENSING.md) — licensing decision, remaining provenance
+  question, and dependencies.
 
 ## Safety notes
 
@@ -154,3 +164,11 @@ explicitly configured and still need the per-launch token.
   cleanup on startup.
 - This is still a local service. Do not expose it to a network interface or
   share its token.
+
+## License
+
+The Hornet Host Core is intended to be distributed under the MIT License; see
+[LICENSE](LICENSE). The original local Host provenance and the remaining
+ownership confirmation are recorded in [LICENSING.md](LICENSING.md). The
+optional tools listed in [docs/RELATIONSHIP.md](docs/RELATIONSHIP.md) are
+outside this repository and its licensing scope.
