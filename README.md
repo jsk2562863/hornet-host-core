@@ -23,6 +23,10 @@ The Host Core is published as a standalone public companion repository at
 https://github.com/jsk2562863/hornet-host-core, separate from the main Hornet
 repository at https://github.com/jsk2562863/hornet.
 
+For the shared two-repository development environment, including Hornet's
+browser/Electron setup, see Hornet's
+[Development Setup](https://github.com/jsk2562863/hornet/blob/main/DEVELOPMENT_SETUP.md).
+
 The Core's project/file implementation was adapted from the existing local
 Host, with optional tool routes excluded. It does not import or depend on that
 original installation at runtime.
@@ -43,10 +47,12 @@ listing, but they are not migrated. See [docs/MIGRATION.md](docs/MIGRATION.md).
 
 - Python 3.11 or newer for running from source
 - No Python packages are required at runtime
-- PowerShell and Python 3.11 for building the Windows executable
+- PowerShell 5.1 or newer and Python 3.11 x64 for building the Windows executable
 
 The Windows application folder produced by the build script embeds Python and
 does not require a Python installation on the target computer.
+
+On Windows, if `python` is not on `PATH`, use `py -3.11` in the commands below.
 
 ## Run from source
 
@@ -74,6 +80,19 @@ python -m hornet_host_core --version
 python -m hornet_host_core --config config.example.json --print-config
 python -m unittest discover -s tests -v
 ```
+
+## Build the Windows executable
+
+From the repository root, with Python 3.11 x64 available:
+
+```powershell
+.\scripts\build-windows.ps1
+```
+
+The script creates the repository-local `.build-venv`, installs the pinned
+PyInstaller build dependency, and writes the executable folder and `.zip` under
+`artifacts/`. See [docs/WINDOWS_PACKAGING.md](docs/WINDOWS_PACKAGING.md) for the
+full prerequisites, output layout, and PowerShell execution-policy fallback.
 
 ## Configuration
 
