@@ -3,11 +3,10 @@
 ## Current relationship
 
 The Host Core is a separate, versioned companion component. The main Hornet
-repository (`PUBLIC_HORNET_REPOSITORY_URL`, placeholder pending publication)
-remains the home of the editor, Electron shell, and SoundFont assets. This
-repository (`PUBLIC_HORNET_HOST_CORE_REPOSITORY_URL`, placeholder pending
-publication) contains only the local project-file service and its packaging
-infrastructure.
+repository (https://github.com/jsk2562863/hornet) remains the home of the
+editor, Electron shell, and SoundFont assets. This repository
+(https://github.com/jsk2562863/hornet-host-core) contains only the local
+project-file service and its packaging infrastructure.
 
 The original local Host installation remains untouched and is not a runtime
 dependency of the Core. The main Hornet repository's Windows Electron build

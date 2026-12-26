@@ -17,14 +17,11 @@ Core separately. See [docs/RELATIONSHIP.md](docs/RELATIONSHIP.md).
 This is a separate companion repository. The original local Host installation
 remains untouched and is not a runtime dependency of this Core.
 
-## Public repository arrangement
+## Public repositories
 
-The Host Core is intended to be published as a standalone public companion
-repository, separate from the main Hornet repository. Its final public URL is
-not yet assigned; use `PUBLIC_HORNET_HOST_CORE_REPOSITORY_URL` as the placeholder
-here and in Hornet's documentation until publication. For cross-links to the
-main Hornet repository, use `PUBLIC_HORNET_REPOSITORY_URL` as the corresponding
-placeholder.
+The Host Core is published as a standalone public companion repository at
+https://github.com/jsk2562863/hornet-host-core, separate from the main Hornet
+repository at https://github.com/jsk2562863/hornet.
 
 The Core's project/file implementation was adapted from the existing local
 Host, with optional tool routes excluded. It does not import or depend on that
